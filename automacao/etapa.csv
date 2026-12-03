@@ -15,3 +15,7 @@ ACO_MATERIAL,3.4.8,Aço (apenas material) — vigas/pilares/lajes 4º pav (4º p
 FORMA_MATERIAL,3.4.7,Material de forma — vigas/pilares/lajes 4º pav,2026-10-15
 FORMA_MO,3.4.5,MO de forma — 4º pav,2026-10-15
 LANCAMENTO_MO,3.4.3,Lançamento do concreto — 4º pav,2026-10-15
+ACO_MATERIAL,3.5.7,"Aço (apenas material) — vigas/pilares/lajes 5º pav (5º pav desde 03/11/26; laje do 5º concretada em 23/11/26 — decisão de 03/12/2026)",2026-11-03
+FORMA_MATERIAL,3.5.6,"Material de forma — vigas/pilares/lajes 5º pav",2026-11-03
+FORMA_MO,3.5.4,"MO de forma — 5º pav",2026-11-03
+LANCAMENTO_MO,3.5.3,"Lançamento do concreto — 5º pav",2026-11-03

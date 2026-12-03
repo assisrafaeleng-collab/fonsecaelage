@@ -13,6 +13,8 @@
     decisoes_pontuais.csv decisão para UM título específico (cnpj + documento → EAP); coluna ref_totvs
                        (Ref. Lançamento) opcional: preenchida, a decisão vale pelo ref (NAO_CUSTO)
     diferencas_ref.csv diferença aceita entre TOTVS e banco num título já importado (ref, diferença, obs)
+    datas_corrigidas.csv vencimento digitado errado no TOTVS, corrigido por decisão sua (ref_totvs, vencimento, obs);
+                       o contas_a_pagar.py aplica ao ler o acumulado (ex.: Tecidos 25902674/01 → 22/01/2027, 03/12/2026)
     refs_no_banco.csv  saída do importar.js --refs-do-banco (lançamentos do banco com o ref) — não editar
     medicoes_concreto.csv saída do mesmo --refs-do-banco (medições do concreto 3.x.2, regra CONCRETO_MEDICAO) — não editar
     conferencia.json   saída do classificador --fechamento (conferência ao centavo) — não editar

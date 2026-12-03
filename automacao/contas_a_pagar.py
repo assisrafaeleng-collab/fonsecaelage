@@ -147,6 +147,20 @@ if __name__ == '__main__':
     totvs, pasta_oc, fechamento = sys.argv[1], sys.argv[2], argumento('--fechamento')
 
     todos = c.ler_totvs(totvs)
+    # datas_corrigidas.csv (ref_totvs, vencimento AAAA-MM-DD, obs): vencimento digitado errado no TOTVS,
+    # corrigido por decisão sua até o TOTVS ser acertado (ex.: Tecidos 25902674/01, decisão de 03/12/2026)
+    try:
+        dc = pd.read_csv('datas_corrigidas.csv', dtype=str).fillna('')
+        for r in dc.itertuples():
+            sel = todos.ref_totvs.astype(str) == r.ref_totvs
+            if sel.any():
+                novo = pd.to_datetime(r.vencimento).date()
+                print(f'  data corrigida: ref {r.ref_totvs} {todos.loc[sel, "documento"].iloc[0]} vencimento '
+                      f'{todos.loc[sel, "competencia"].iloc[0]} -> {novo} ({r.obs})')
+                todos.loc[sel, 'vencimento'] = novo
+                todos.loc[sel, 'competencia'] = novo
+    except FileNotFoundError:
+        pass
     if todos.pago.isna().any():
         sys.exit('O relatório não tem a coluna VALOR PAGO: não dá para saber o que está em aberto.')
     todos['natureza'] = natureza(todos)

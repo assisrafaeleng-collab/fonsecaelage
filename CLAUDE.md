@@ -66,6 +66,8 @@ fica em `automacao/` — leia `automacao/LEIAME.md` antes de mexer nela.
   Alvenaria em bloco cerâmico (4.x.1; decisão de 29/10/26): mesma regra, só na PARTE DO MATERIAL da linha
   (orçado × 52,04/95,04, do `orcamento.csv`), com o custo só dos fornecedores do bloco (nome com cerâmica,
   tijolo ou bloco); a MO segue o avanço. Bloco comprado antes fica neutro (`lib/valor-agregado.js`).
+  Elevador (8.1.16; decisão de 03/12/26): COMPRA ADIANTADA da TK Elevadores (OC 1964, 9 parcelas, R$ 184.000) —
+  mesma regra na linha inteira, com o custo só do fornecedor do elevador: parcela paga ou a pagar fica neutra no IPC.
 - Bandeja (17.1.10, verba R$ 41.887,00): avanço por UNIDADE — são 3 bandejas; medição de 33,33% por bandeja
   pronta (a primária em 30/09/26; a 2ª e a 3ª entram como 66,67% e 100%, lançadas pelo usuário). Valor agregado
   = % medido × verba da linha. É compra POR ENTREGA (`entra_evm = true`): entra no contas a pagar e no IPC e NÃO

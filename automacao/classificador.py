@@ -26,9 +26,12 @@ SINONIMOS = {
     'documento':  ['numero do documento', 'numero documento', 'documento'],
     'nome':       ['nome'],
     'historico':  ['historico'],
-    'emissao':    ['data de emissao', 'emissao'],
+    # acumulado de 30/11/26: "Data Emissão" (sem ela, as regras pela data da nota caem na data de baixa)
+    'emissao':    ['data de emissao', 'data emissao', 'emissao'],
     'vencimento': ['data de vencimento', 'vencimento'],
-    'cc':         ['centro de custo', 'centro custo', 'descricao centro de custo'],
+    # layout de 13/11/26 (137 colunas): "C. Custo" = FLAT BH; "Centro de Custo" passou a ser o código
+    # (1.02.0004). A 1ª coluna encontrada vence, e "C. Custo" vem antes nesse layout.
+    'cc':         ['c. custo', 'centro de custo', 'centro custo', 'descricao centro de custo'],
     'original':   ['valor original'],
     'liquido':    ['valor liquido', 'valor liquido-quitado'],
     'cnpj':       ['cnpj/cpf'],
