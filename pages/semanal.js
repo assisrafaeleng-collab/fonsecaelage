@@ -1203,6 +1203,15 @@ export default function Semanal() {
                   % do orçado
                 </th>
                 <th style={{ textAlign: 'right', width: 130 }}>Planejado até aqui</th>
+                <th style={{ textAlign: 'right', width: 110 }} title="Títulos a pagar do indireto, com NF, da carga do fechamento da semana">
+                  A pagar
+                </th>
+                <th
+                  style={{ textAlign: 'right', width: 120 }}
+                  title="Planejado até aqui − realizado − a pagar (a mesma conta do card Saldo do indireto)"
+                >
+                  Saldo
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -1252,10 +1261,23 @@ export default function Semanal() {
                     <td style={{ textAlign: 'right', fontFamily: 'var(--mono)', color: '#8b919c' }}>
                       {i.planejado > 0 ? fmtMoeda(i.planejado) : '—'}
                     </td>
+                    <td style={{ textAlign: 'right', fontFamily: 'var(--mono)' }}>
+                      {i.a_pagar > 0 ? fmtMoeda(i.a_pagar) : '—'}
+                    </td>
+                    <td
+                      style={{
+                        textAlign: 'right',
+                        fontFamily: 'var(--mono)',
+                        color: !i.saldo || Math.abs(i.saldo) < 0.005 ? '#8b919c' : i.saldo > 0 ? VERDE : VERMELHO,
+                      }}
+                      title={`${fmtMoeda(i.planejado)} planejado até aqui − ${fmtMoeda(i.realizado)} realizado − ${fmtMoeda(i.a_pagar || 0)} a pagar`}
+                    >
+                      {i.saldo == null || Math.abs(i.saldo) < 0.005 ? '—' : fmtMoeda(i.saldo)}
+                    </td>
                   </tr>
                   {itemAberto === chave && temLanc && (
                     <tr>
-                      <td colSpan={6} style={{ padding: 0 }}>
+                      <td colSpan={8} style={{ padding: 0 }}>
                         <DetalheCustos item={i} fechamento={contas.fechamento} />
                       </td>
                     </tr>
@@ -1268,6 +1290,18 @@ export default function Semanal() {
           <div style={{ paddingTop: 14, fontSize: 12, color: '#8b919c' }}>
             Soma das categorias: planejado {fmtMoeda((somas || dados.consistencia).indiretos_planejado_soma)} ·
             realizado {fmtMoeda((somas || dados.consistencia).indiretos_realizado_soma)}
+            {(somas || dados.consistencia).indiretos_saldo_soma != null && (
+              <>
+                {' '}· a pagar {fmtMoeda((somas || dados.consistencia).indiretos_a_pagar_soma)} · saldo{' '}
+                <b
+                  style={{
+                    color: (somas || dados.consistencia).indiretos_saldo_soma >= 0 ? VERDE : VERMELHO,
+                  }}
+                >
+                  {fmtMoeda((somas || dados.consistencia).indiretos_saldo_soma)}
+                </b>
+              </>
+            )}
             {(somas || dados.consistencia).indireto_realizado_sem_categoria > 0 &&
               ` · ${fmtMoeda((somas || dados.consistencia).indireto_realizado_sem_categoria)} lançados em códigos que não existem no planejamento de indiretos`}
           </div>

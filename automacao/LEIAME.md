@@ -40,6 +40,10 @@ exatamente como iriam para o banco (custos ou contas a pagar).
   mais a Taxa ADM (regra de sempre: a do mês M entra em M+1, mesmo sem pagamento). Ref já importado = ignorado.
   Baixa dentro de M = normal. Baixa em mês já fechado = entra em M marcada "baixa retroativa" (data no dashboard =
   último dia de M; a baixa real fica em data_baixa). Meses fechados não são reabertos.
+- Baixa PARCIAL (decisão de 10/12/2026): Valor Baixado > 0, maior que o líquido, e líquido + baixado = Valor
+  Original → entra o VALOR BAIXADO (o líquido em aberto é retenção técnica; ex.: Maisa 01/01, R$ 4.000, R$ 3.600
+  baixados, R$ 400 retidos). Quando a retenção for paga, o ref já está no banco: a conferência mostra a diferença
+  no ref, e ela entra por decisão sua.
 - Não entram: "Prev. Financ.", APORTE e NAO_CUSTO (decisoes_pontuais.csv; pela coluna ref_totvs quando
   preenchida). Ex.: fatura 215 da Fonseca & Lage (ref 6699), desconsiderada pelo Rafael em 14/10/2026.
 - Título novo com mesmo fornecedor (CNPJ, ou nome sem CNPJ) e valor de um lançamento MANUAL sem ref (salários

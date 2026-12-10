@@ -10,7 +10,8 @@ fica em `automacao/` — leia `automacao/LEIAME.md` antes de mexer nela.
    19/10/26); as prévias sempre mostram a data de corte — confira que bate com o nome. Carga parcial do mês é permitida: o resto entra pelo
    acumulado seguinte e o ref evita duplicidade (decisão de 16/10/26).
    Chave única = "Ref. Lançamento" (`custos_lancamentos.ref_totvs` + `ref_parte`; `contas_a_pagar.ref_totvs`;
-   `supabase/custos/8-ref-totvs.sql` e `9-preencher-ref-totvs.sql`). Pago = Valor Baixado > 0; zerado com Data de
+   `supabase/custos/8-ref-totvs.sql` e `9-preencher-ref-totvs.sql`). Pago = Valor Baixado > 0 (baixa parcial com retenção técnica em aberto: entra o valor baixado; decisão de
+   10/12/26); zerado com Data de
    Baixa = NF que quitou adiantamento (fora); zerado sem Data de Baixa = a pagar. Fechamento do mês M: só títulos
    PAGOS com baixa até o fim de M e ref ainda não gravado (ref já gravado = ignorado; o banco recusa ref repetido);
    baixa em mês já fechado entra em M com `baixa_retroativa` (não reabre mês). Título novo com mesmo fornecedor e

@@ -54,6 +54,21 @@ def competencia(t):
             c = c.fillna(pd.to_datetime(t[col], errors='coerce'))
     return c.dt.date
 
+def valor_titulo(t):
+    """Valor líquido; na BAIXA PARCIAL, o valor baixado (decisão de 10/12/2026: Maisa 01/01, R$ 4.000 com
+    R$ 3.600 baixados e R$ 400 de retenção técnica em aberto no Valor líquido). Baixa parcial = Valor
+    Baixado > 0, maior que o líquido, e líquido + baixado = Valor Original."""
+    liq = t['liquido'].astype(float)
+    if 'baixado' not in t or 'original' not in t:
+        return liq.round(2)
+    vb = pd.to_numeric(t['baixado'], errors='coerce').fillna(0)
+    org = pd.to_numeric(t['original'], errors='coerce')
+    parcial = (vb > 0) & (liq < vb - 0.005) & ((liq + vb - org).abs() < 0.01)
+    for _, r in t[parcial].iterrows():
+        print(f'BAIXA PARCIAL: {r["documento"]} {r["nome"]}: original R$ {r["original"]:.2f}, baixado R$ {vb[_]:.2f}, '
+              f'em aberto R$ {liq[_]:.2f} (retenção) -> entra o valor baixado')
+    return liq.where(~parcial, vb).round(2)
+
 def ler_totvs(path):
     t = padronizar(pd.read_excel(path)).dropna(subset=['documento'])      # descarta linha de total
     t = t[t['cc'].astype(str).str.strip() == CENTRO_CUSTO]
@@ -71,7 +86,7 @@ def ler_totvs(path):
         'competencia': competencia(t),   # Data de Baixa > Previsão de Baixa > Vencimento (decisão set/26)
         'vencimento': pd.to_datetime(t['vencimento'], errors='coerce').dt.date,
         'valor_original': t['original'].astype(float) if 'original' in t else None,
-        'valor': t['liquido'].astype(float).round(2),
+        'valor': valor_titulo(t),
         'pago': pago(t),
         'ref_totvs': pd.to_numeric(t['ref'], errors='coerce').astype('Int64') if 'ref' in t else pd.NA,
         'data_baixa': pd.to_datetime(t['baixa'], errors='coerce').dt.date if 'baixa' in t else None,
