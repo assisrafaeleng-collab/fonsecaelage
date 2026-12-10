@@ -62,9 +62,10 @@ fica em `automacao/` — leia `automacao/LEIAME.md` antes de mexer nela.
   19.1.25, contabilidade 19.1.18 e padaria 19.1.26 = orçado × avanço físico executado (o do card); as demais seguem
   como estavam (no mês do desembolso ou linear pela obra). Semana futura: avanço planejado, nunca abaixo do executado
   (`INDIRETO_PELO_AVANCO` em `lib/painel-semanal.js`). O custo por semana da projeção provável não mudou.
-  Pontuais 19.1.1 a 19.1.14 (projetos, taxas, ITBI, escritura, registro; decisão de 10/12/26): o pagamento pode
-  adiantar ou atrasar, então não há desvio enquanto pago + a pagar não passar do orçado TOTAL da linha: planejado até
-  a semana = min(pago + a pagar, orçado) (`INDIRETO_PONTUAL`). As outras linhas (19.1.15 em diante) seguem como estavam.
+  Todo o resto do indireto é PONTUAL (projetos, taxas, ITBI, escritura, registro, alvará, laudos, advogado, terreno,
+  ART, IPTU; decisão de 10/12/26): o pagamento pode adiantar ou atrasar, então não há desvio enquanto pago + a pagar
+  não passar do orçado TOTAL da linha: planejado até a semana = min(pago + a pagar, orçado); acima do orçado, o desvio
+  é só a diferença (`ehIndiretoPontual` em `lib/painel-semanal.js`).
 - Projeção pessimista: IDP limitado a 1 (adiantamento não barateia a obra).
 - Direto × indireto sempre pela EAP: grupo 19 = indireto, o resto = direto.
 - Valor agregado do MATERIAL (linhas "Apenas Material" de aço e de material de forma, inclusive fundação;
