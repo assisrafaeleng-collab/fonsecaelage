@@ -58,6 +58,10 @@ fica em `automacao/` — leia `automacao/LEIAME.md` antes de mexer nela.
 - Semanas (migração de 06/10/26): a semana termina no domingo ou no último dia do mês; S1–S13 antigas, 96
   semanas. Calendário em `calendario_semanas` (`lib/calendario.js`), rateios por dias. Não rode de novo
   `supabase/semanas/1-migrar-semanas.sql` nem `3-apagar-backups-orfaos.sql`; mantenha as `*_bkp_20261006`.
+- Indireto planejado até a semana (decisão de 10/12/26): administração local 19.1.23, Taxa ADM 19.1.24, restaurante
+  19.1.25, contabilidade 19.1.18 e padaria 19.1.26 = orçado × avanço físico executado (o do card); as demais seguem
+  como estavam (no mês do desembolso ou linear pela obra). Semana futura: avanço planejado, nunca abaixo do executado
+  (`INDIRETO_PELO_AVANCO` em `lib/painel-semanal.js`). O custo por semana da projeção provável não mudou.
 - Projeção pessimista: IDP limitado a 1 (adiantamento não barateia a obra).
 - Direto × indireto sempre pela EAP: grupo 19 = indireto, o resto = direto.
 - Valor agregado do MATERIAL (linhas "Apenas Material" de aço e de material de forma, inclusive fundação;

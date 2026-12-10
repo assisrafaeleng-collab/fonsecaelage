@@ -652,7 +652,9 @@ export default function Semanal() {
           <div className="kpi-value" style={{ fontSize: '20px', lineHeight: '1.2', color: PLAN }}>
             {fmtMoeda(indiretoPlan)}
           </div>
-          <div className="kpi-sub">Rateio linear · acumulado até S{String(p.semana).padStart(2, '0')}</div>
+          <div className="kpi-sub" title="Administração local, Taxa ADM, restaurante, contabilidade e padaria: orçado × avanço físico executado. As demais: no mês do desembolso ou rateio linear pela obra.">
+            Linear + avanço físico · acumulado até S{String(p.semana).padStart(2, '0')}
+          </div>
         </div>
 
         <div
@@ -1228,7 +1230,11 @@ export default function Semanal() {
                     <td>
                       {i.categoria}
                       <span style={{ color: '#8b919c', fontSize: 11, marginLeft: 8 }}>
-                        {i.mes_desembolso > 0 ? `M${i.mes_desembolso}` : 'diluído na obra'}
+                        {i.regra_planejado === 'avanco'
+                          ? `pelo avanço físico (${fmtPerc(i.avanco_fisico)})`
+                          : i.mes_desembolso > 0
+                          ? `M${i.mes_desembolso}`
+                          : 'diluído na obra'}
                       </span>
                       {temLanc && (
                         <span style={{ color: '#8b919c', fontSize: 11, marginLeft: 8 }}>
